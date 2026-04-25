@@ -1,0 +1,71 @@
+{
+  // Base URLs
+  "baseUrls": {
+    "userService": "http://localhost:8081/api",
+    "movieService": "http://localhost:8082/api",
+    "bookingService": "http://localhost:8083/api"
+  },
+
+  // Replace TOKEN with the JWT from /auth/login
+  "requests": {
+    "register": {
+      "method": "POST",
+      "url": "http://localhost:8081/api/auth/register",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "username": "john",
+        "email": "john@test.com",
+        "password": "123456"
+      }
+    },
+    "login": {
+      "method": "POST",
+      "url": "http://localhost:8081/api/auth/login",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "username": "john",
+        "password": "123456"
+      }
+    },
+    "getMovies": {
+      "method": "GET",
+      "url": "http://localhost:8082/api/movies",
+      "headers": { "Authorization": "Bearer TOKEN" }
+    },
+    "createMovie": {
+      "method": "POST",
+      "url": "http://localhost:8082/api/movies",
+      "headers": {
+        "Authorization": "Bearer TOKEN",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Dune Part 3",
+        "genre": "Sci-Fi",
+        "duration": 170,
+        "price": 140000,
+        "status": "UPCOMING"
+      }
+    },
+    "createBooking": {
+      "method": "POST",
+      "url": "http://localhost:8083/api/bookings",
+      "headers": {
+        "Authorization": "Bearer TOKEN",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "userId": 1,
+        "movieId": 1,
+        "movieTitle": "Avengers",
+        "numberOfSeats": 2,
+        "totalAmount": 240000
+      }
+    },
+    "getBookingsByUser": {
+      "method": "GET",
+      "url": "http://localhost:8083/api/bookings/user/1",
+      "headers": { "Authorization": "Bearer TOKEN" }
+    }
+  }
+}
